@@ -1,0 +1,61 @@
+<!-- uls_freelancer_otp.html -->
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ULS Freelancer OTP Login</title>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+</head>
+<body>
+  <h2>ULS Freelancer Login</h2>
+  <input type="text" id="phoneNumber" placeholder="+91XXXXXXXXXX"><br>
+  <div id="recaptcha-container"></div><br>
+  <button onclick="sendOTP()">Send OTP</button><br><br>
+
+  <input type="text" id="otp" placeholder="Enter OTP"><br>
+  <button onclick="verifyOTP()">Verify OTP</button>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyC3-26l4B65vH1IIPaHT2WzLPT-LGC5f7U",
+      authDomain: "uls-freelancer.firebaseapp.com",
+      projectId: "uls-freelancer",
+      storageBucket: "uls-freelancer.firebasestorage.app",
+      messagingSenderId: "643227583429",
+      appId: "1:643227583429:web:206117a75e4ac82f6341ac",
+      measurementId: "G-PZDBG0YPLM"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    window.recaptchaVerifier = new firebase.auth.RecaptchaVerifier('recaptcha-container', {
+      size: 'normal',
+      callback: function(response) {
+        // reCAPTCHA solved
+      }
+    });
+
+    function sendOTP() {
+      const phoneNumber = document.getElementById('phoneNumber').value;
+      const appVerifier = window.recaptchaVerifier;
+      firebase.auth().signInWithPhoneNumber(phoneNumber, appVerifier)
+        .then(function(confirmationResult) {
+          window.confirmationResult = confirmationResult;
+          alert("OTP Sent!");
+        }).catch(function(error) {
+          alert(error.message);
+        });
+    }
+
+    function verifyOTP() {
+      const code = document.getElementById('otp').value;
+      confirmationResult.confirm(code).then(function(result) {
+        const user = result.user;
+        alert("Login Success!");
+        // Redirect or store user
+      }).catch(function(error) {
+        alert("Incorrect OTP.");
+      });
+    }
+  </script>
+</body>
+</html>
